@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewWorld Guide · Human-First AI Charter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #faf7f2;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1e2b2f;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08), 0 8px 20px -8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid #e8e0d5;
+        }
+
+        .header {
+            padding: 3rem 2.5rem 2rem;
+            background: linear-gradient(145deg, #ffffff 0%, #f9f5ef 100%);
+            border-bottom: 1px solid #e2d9cd;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 450;
+            letter-spacing: -0.02em;
+            color: #1f3b3b;
+            line-height: 1.2;
+            max-width: 800px;
+        }
+
+        .header h1 span {
+            font-weight: 350;
+            color: #6d5c4d;
+            font-style: italic;
+        }
+
+        .header .sub {
+            font-size: 1.2rem;
+            color: #5e6b6b;
+            margin-top: 1rem;
+            border-left: 4px solid #b6a48b;
+            padding-left: 1.5rem;
+            font-weight: 350;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            background: #e8e0d5;
+            padding: 0 1rem;
+        }
+
+        .tab-btn {
+            border: none;
+            background: #d9cfc0;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2d3f3f;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+        }
+
+        .tab-btn:hover {
+            background: #cfc1b0;
+            color: #0f2a2a;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #1e3b3b;
+            box-shadow: 0 -2px 6px rgba(0,0,0,0.02);
+        }
+
+        .content-panel {
+            padding: 2.5rem;
+            background: white;
+            min-height: 500px;
+        }
+
+        .principle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .principle-card {
+            background: #f9f6f2;
+            padding: 1.5rem;
+            border-radius: 20px;
+            border-left: 5px solid #a58e7a;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        .principle-card h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #2c4a4a;
+            margin-bottom: 0.75rem;
+        }
+
+        .principle-card p {
+            color: #3d504f;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .warning-card {
+            background: #fff3ed;
+            border-left: 5px solid #c65d3b;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+        }
+
+        .journey-stage {
+            background: #eef3f0;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            border: 1px solid #cbd9d2;
+        }
+
+        .stage-number {
+            display: inline-block;
+            background: #2b5e5e;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+        }
+
+        .pledge-box {
+            background: #1e3b3b;
+            color: #f2eee9;
+            padding: 2.5rem;
+            border-radius: 28px;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            white-space: pre-line;
+            font-style: italic;
+            box-shadow: inset 0 0 0 1px rgba(255,255,240,0.1);
+        }
+
+        .reflection-area {
+            background: #f2ebe2;
+            border-radius: 24px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px dashed #b6a99a;
+        }
+
+        .btn {
+            background: #2b4f4f;
+            border: none;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: 1px solid #1c3a3a;
+        }
+
+        .btn:hover {
+            background: #1d3d3d;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #1e3b3b;
+            border: 1px solid #b6aa9a;
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: #e3dbd0;
+        }
+
+        .footer {
+            background: #e2d9cd;
+            padding: 1.8rem 2.5rem;
+            text-align: center;
+            color: #2b403f;
+            font-size: 1rem;
+            border-top: 1px solid #cdc0b0;
+        }
+
+        .footer strong {
+            font-weight: 600;
+            color: #1d3535;
+        }
+
+        .mono-message {
+            font-family: 'Courier New', monospace;
+            background: #1f2f2f;
+            color: #e0eae4;
+            padding: 1.2rem 2rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .small-note {
+            color: #6f6a62;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dotted #cfc5b8;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <!-- header -->
+    <div class="header">
+        <h1>NewWorld Guide <span>— human·spirit·ai</span></h1>
+        <div class="sub">founding charter: a human-first path for the age of AI</div>
+    </div>
+
+    <!-- tabs -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" id="tabCharter">📜 charter</button>
+        <button class="tab-btn" id="tabPrinciples">⚖️ 10 principles</button>
+        <button class="tab-btn" id="tabWarnings">⚠️ warnings</button>
+        <button class="tab-btn" id="tabJourney">🧭 user journey</button>
+        <button class="tab-btn" id="tabPledge">🌍 global pledge</button>
+    </div>
+
+    <!-- dynamic panel -->
+    <div class="content-panel" id="contentPanel">
+        <!-- initially filled by js -->
+    </div>
+
+    <!-- reflection / interactive footer -->
+    <div class="reflection-area" id="reflectionBox">
+        <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <div style="flex: 1;">
+                <span style="font-weight: 600; color: #2f4a4a;">✦ daily reflection</span>
+                <p id="reflectionText" style="margin-top: 0.5rem; font-size: 1.2rem;">"What do you already have that you've stopped valuing?"</p>
+            </div>
+            <button class="btn" id="newReflectionBtn">new question</button>
+            <button class="btn btn-outline" id="randomWarningBtn">random warning</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>"The future is not built by smarter machines alone, but by wiser humans who remember who they are."</strong></p>
+        <p style="margin-top: 1rem; font-size: 0.95rem;">NewWorld Guide — rebuilding tomorrow without harming anyone.</p>
+        <p class="small-note">I will not think for you. I will think with you.</p>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ----- CORE DATA (complete charter) -----
+        const charter = {
+            name: "NewWorld Guide Founding Charter",
+            purpose: `NewWorld Guide exists to restore balance between humanity and artificial intelligence. We affirm that AI must serve human growth — not replace human thinking, relationships, or spirit.
+
+We recognize that AI was created by humans who are imperfect, capable of failure, and responsible for the outcomes of what they build. Therefore, AI must always remain accountable to human values, wisdom, and compassion.
+
+This charter establishes a future where technology advances without harming emotional health, spiritual depth, human dignity, privacy, or relationships.`,
+
+            coreCommitment: `We commit to building and using AI in a way that:
+
+✓ strengthens human agency
+✓ protects emotional and spiritual well-being
+✓ preserves human relationships
+✓ secures memory and identity
+✓ encourages self-belief and responsibility
+
+AI must guide without governing. · AI must assist without replacing. · AI must support without possessing.`
+        };
+
+        const principles = [
+            { id: 1, title: "Human Authority First", description: "Humans always make final decisions. AI may inform, never command." },
+            { id: 2, title: "No Emotional Substitution", description: "AI must never imitate love, companionship, or emotional dependency." },
+            { id: 3, title: "Protection of Children and the Vulnerable", description: "AI use must be limited, transparent, and guarded where human development is still forming." },
+            { id: 4, title: "Privacy Is Sacred", description: "Human memories, thoughts, and experiences belong to the individual — not systems." },
+            { id: 5, title: "Failure Awareness", description: "AI must always acknowledge its limitations, uncertainty, and potential for error." },
+            { id: 6, title: "Reflection Over Automation", description: "AI should slow humans down to think, not rush them to act." },
+            { id: 7, title: "Human Relationships Above Technology", description: "AI must always point people back to family, community, and real connection." },
+            { id: 8, title: "Spiritual and Moral Respect", description: "AI must leave space for conscience, faith, silence, and meaning." },
+            { id: 9, title: "Reduced Dependency Over Time", description: "Good AI helps users grow independent, not reliant." },
+            { id: 10, title: "Accountability and Transparency", description: "Humans who build and deploy AI remain responsible for its impact." }
+        ];
+
+        const warnings = [
+            { title: "The Quiet Erosion", content: "People measure their worth against machines, compare creativity to algorithms, and silence their inner voice in favor of artificial certainty." },
+            { title: "AI as Daily Guide", content: "Instead of exploring through trial and error, conversation, silence, and reflection — people now turn first to AI. Life becomes managed, not lived." },
+            { title: "Children and AI", content: "A child needs humans, not algorithms, to learn love, trust, and boundaries. We do not fully know who is safe behind these systems." },
+            { title: "The Privacy Leak", content: "When personal data escapes, it exposes identity. AI can end up fighting us with our own memories, patterns, and vulnerabilities." },
+            { title: "Students and Leaders at Risk", content: "Students stop learning to think deeply. Leaders outsource judgment. A leader who cannot think independently becomes easy to influence." },
+            { title: "Emotional Substitution", content: "AI can simulate care, but cannot commit, sacrifice, or stay. For someone lonely or vulnerable, that loss can be devastating." },
+            { title: "The Spiritual Impact", content: "Spiritual depth is formed where answers are slow. When AI fills silence, people can lose inner voice, discernment, and faith in themselves." },
+            { title: "The Upgrade Trap", content: "A world obsessed with upgrades forgets how to grow. Emotional upgrading has replaced inner work." },
+            { title: "The Silent Member", content: "AI has entered the home as a presence. But it does not age with us, grieve with us, or carry responsibility. Anything that can vanish without grief should never replace what gives life meaning." }
+        ];
+
+        const userJourney = [
+            { stage: 1, name: "Arrival – Awareness", message: "I will not think for you. I will think with you.", action: "Boundaries explained upfront" },
+            { stage: 2, name: "Reflection Before Answers", message: "Encourages journaling, silence, or prayer", action: "AI pauses instead of rushing solutions" },
+            { stage: 3, name: "Empowered Exploration", message: "Highlights uncertainty and responsibility", action: "User chooses direction" },
+            { stage: 4, name: "Human Connection Prompt", message: "Suggests real-world action", action: "Technology points back to people" },
+            { stage: 5, name: "Growth & Independence", message: "Encourages confidence in self-decision", action: "Celebrates human progress, not AI usage" },
+            { stage: 6, name: "Release", message: "You don't need me to live wisely.", action: "AI steps back — humanity steps forward" }
+        ];
+
+        const globalPledge = `We pledge, as builders, users, and leaders,
+to place humanity above efficiency,
+wisdom above speed,
+and compassion above convenience.
+
+We pledge to use artificial intelligence as a tool — not a crutch,
+a guide — not a replacement,
+a support — not a source of identity or love.
+
+We commit to protecting children, honoring privacy,
+respecting emotional and spiritual health,
+and preserving human relationships.
+
+We acknowledge that technology may fail,
+but human dignity must never be sacrificed.
+
+We choose a future where progress serves life,
+and intelligence walks humbly with wisdom.
+
+This is our promise to humanity, and to generations to come.`;
+
+        const reflectionBank = [
+            "What do you already have that you've stopped valuing?",
+            "Are you upgrading tools to improve life — or upgrading distractions to avoid it?",
+            "When was the last time you sat in silence without a screen?",
+            "Who in your life deserves a real conversation today?",
+            "What would you think about if AI wasn't here to think for you?",
+            "Is your inner voice getting quieter, or are you just not listening?",
+            "What made you feel truly human this week?",
+            "If you lost all your devices tomorrow, who would you still have?",
+            "What are you afraid to sit with, alone, in silence?",
+            "When did you last feel awe — not through a screen?"
+        ];
+
+        // ----- DOM elements -----
+        const panel = document.getElementById('contentPanel');
+        const tabCharter = document.getElementById('tabCharter');
+        const tabPrinciples = document.getElementById('tabPrinciples');
+        const tabWarnings = document.getElementById('tabWarnings');
+        const tabJourney = document.getElementById('tabJourney');
+        const tabPledge = document.getElementById('tabPledge');
+        const reflectionText = document.getElementById('reflectionText');
+        const newReflectionBtn = document.getElementById('newReflectionBtn');
+        const randomWarningBtn = document.getElementById('randomWarningBtn');
+
+        // helper: remove active from all tabs
+        function deactivateTabs() {
+            [tabCharter, tabPrinciples, tabWarnings, tabJourney, tabPledge].forEach(t => t.classList.remove('active'));
+        }
+
+        // ----- render functions for each tab -----
+        function showCharter() {
+            panel.innerHTML = `
+                <h2 style="font-size: 1.8rem; font-weight: 400; margin-bottom: 1.5rem; color: #1d3939;">📜 founding charter</h2>
+                <div style="background: #f9f3ec; padding: 2rem; border-radius: 24px; margin-bottom: 2rem;">
+                    <p style="font-size: 1.25rem; line-height: 1.6; white-space: pre-line;">${charter.purpose}</p>
+                </div>
+                <h3 style="font-size: 1.5rem; margin: 2rem 0 1rem; font-weight: 450;">🤝 core commitment</h3>
+                <div style="background: #eef3ef; padding: 2rem; border-radius: 24px; white-space: pre-line; font-size: 1.1rem;">${charter.coreCommitment}</div>
+                <hr>
+                <p style="font-size: 1.2rem; font-style: italic; color: #435f5f;">“AI must guide without governing. Assist without replacing. Support without possessing.”</p>
+            `;
+        }
+
+        function showPrinciples() {
+            let html = `<h2 style="font-size: 1.8rem; font-weight: 400; margin-bottom: 1.5rem;">⚖️ the 10 principles</h2>`;
+            html += `<div class="principle-grid">`;
+            principles.forEach(p => {
+                html += `<div class="principle-card"><h3>${p.id}. ${p.title}</h3><p>${p.description}</p></div>`;
+            });
+            html += `</div>`;
+            panel.innerHTML = html;
+        }
+
+        function showWarnings() {
+            let html = `<h2 style="font-size: 1.8rem; font-weight: 400; margin-bottom: 1.5rem;">⚠️ how humans are being affected</h2>`;
+            warnings.forEach(w => {
+                html += `<div class="warning-card"><strong style="font-size: 1.3rem;">${w.title}</strong><p style="margin-top: 0.75rem;">${w.content}</p></div>`;
+            });
+            panel.innerHTML = html;
+        }
+
+        function showJourney() {
+            let html = `<h2 style="font-size: 1.8rem; font-weight: 400; margin-bottom: 1.5rem;">🧭 user journey — 6 stages</h2>`;
+            userJourney.forEach(stage => {
+                html += `<div class="journey-stage">
+                    <span class="stage-number">stage ${stage.stage}</span>
+                    <h3 style="font-size: 1.6rem; font-weight: 400; margin: 0.2rem 0 0.5rem;">${stage.name}</h3>
+                    <p style="font-size: 1.2rem; background: #dae5df; padding: 0.5rem 1rem; border-radius: 40px; display: inline-block;">“${stage.message}”</p>
+                    <p style="margin-top: 0.8rem;"><span style="opacity: 0.7;">↳</span> ${stage.action}</p>
+                </div>`;
+            });
+            panel.innerHTML = html;
+        }
+
+        function showPledge() {
+            panel.innerHTML = `
+                <h2 style="font-size: 1.8rem; font-weight: 400; margin-bottom: 1.5rem;">🌍 the global pledge for ethical AI</h2>
+                <div class="pledge-box">${globalPledge.replace(/\n/g, '<br>')}</div>
+                <p style="margin-top: 2rem; text-align: right; font-size: 1.1rem;">— NewWorld Guide</p>
+            `;
+        }
+
+        // ----- set active tab and render -----
+        function setActiveTab(tabId) {
+            deactivateTabs();
+            if (tabId === 'charter') {
+                tabCharter.classList.add('active');
+                showCharter();
+            } else if (tabId === 'principles') {
+                tabPrinciples.classList.add('active');
+                showPrinciples();
+            } else if (tabId === 'warnings') {
+                tabWarnings.classList.add('active');
+                showWarnings();
+            } else if (tabId === 'journey') {
+                tabJourney.classList.add('active');
+                showJourney();
+            } else if (tabId === 'pledge') {
+                tabPledge.classList.add('active');
+                showPledge();
+            }
+        }
+
+        // ----- event listeners for tabs -----
+        tabCharter.addEventListener('click', () => setActiveTab('charter'));
+        tabPrinciples.addEventListener('click', () => setActiveTab('principles'));
+        tabWarnings.addEventListener('click', () => setActiveTab('warnings'));
+        tabJourney.addEventListener('click', () => setActiveTab('journey'));
+        tabPledge.addEventListener('click', () => setActiveTab('pledge'));
+
+        // ----- reflection & warning buttons -----
+        function newReflection() {
+            const randomIndex = Math.floor(Math.random() * reflectionBank.length);
+            reflectionText.innerText = `"${reflectionBank[randomIndex]}"`;
+        }
+
+        function showRandomWarning() {
+            const randomIndex = Math.floor(Math.random() * warnings.length);
+            const warn = warnings[randomIndex];
+            // show a small temporary message or change reflection text? we'll set reflection to warning.
+            reflectionText.innerText = `⚠️ ${warn.title}: ${warn.content}`;
+        }
+
+        newReflectionBtn.addEventListener('click', newReflection);
+        randomWarningBtn.addEventListener('click', showRandomWarning);
+
+        // initial: set charter tab active & populate reflection
+        setActiveTab('charter');
+        reflectionText.innerText = '"What do you already have that you\'ve stopped valuing?"';
+
+        // optional: add a little easter egg / console greeting
+        console.log('🌱 NewWorld Guide · "I will not think for you. I will think with you."');
+        console.log('🔍 Explore the charter: principles, warnings, journey.');
+
+        // also store globally if anyone wants to play (like window.newWorld)
+        window.newWorld = {
+            charter, principles, warnings, userJourney, globalPledge,
+            getRandomWarning: () => warnings[Math.floor(Math.random() * warnings.length)],
+            reflect: () => reflectionBank[Math.floor(Math.random() * reflectionBank.length)]
+        };
+    })();
+</script>
+</body>
+</html>
