@@ -29,6 +29,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'   # Upload everything from the root. Adjust if your built files are in a subfolder (e.g., 'dist').
+          artifact_name: github-pages
 
       - name: Deploy to GitHub Pages
         id: deployment
